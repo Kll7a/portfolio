@@ -16,8 +16,8 @@ const en = {
   },
   main: {
     eyebrow: 'Portfolio',
-    role: '2D / 3D graphic & motion designer',
-    pitch: 'From idea to the final frame: concept, SFX, VFX, animation, static visuals and every resize you need.',
+    role: 'Digital marketing designer',
+    pitch: 'From idea to the final product: concept, the full resize cycle, 360° campaigns, UI/UX, HTML / JSON animations.',
     contactMe: 'Contact me',
     viewWorks: 'View works',
     location: 'Uzbekistan, Tashkent',
@@ -126,8 +126,8 @@ const ru: Dict = {
   },
   main: {
     eyebrow: 'Портфолио',
-    role: '2D-3D графический и моушен‑дизайнер',
-    pitch: 'От идеи до финального кадра: концепция, SFX, VFX, анимация, статика и все необходимые ресайзы.',
+    role: 'Digital marketing designer',
+    pitch: 'От идеи до финального продукта: концепция, полный цикл ресайзов, 360‑кампании, UI/UX, HTML / JSON анимации.',
     contactMe: 'Связаться',
     viewWorks: 'Смотреть работы',
     location: 'Узбекистан, Ташкент',
