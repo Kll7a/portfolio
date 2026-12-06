@@ -101,8 +101,9 @@ export default function Works() {
                 loading="lazy"
                 draggable={false}
               />
-              <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover/video:opacity-100 group-focus-visible/video:opacity-100 transition-opacity">
-                <div className="btn-primary w-11 h-11 rounded-full flex items-center justify-center">
+              {/* Play button is always shown so the tile reads as a video at a glance; hover only darkens the cover */}
+              <div className="absolute inset-0 flex items-center justify-center bg-black/15 group-hover/video:bg-black/45 group-focus-visible/video:bg-black/45 transition-colors">
+                <div className="btn-primary w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center ring-4 ring-black/25">
                   <Play size={18} className="ml-0.5" fill="currentColor" aria-hidden="true" />
                 </div>
               </div>
