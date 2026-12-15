@@ -1,10 +1,8 @@
-import { Check, ChevronLeft, ChevronRight, Clapperboard, ExternalLink, Megaphone, Play, Send, Smile, Sparkles, X } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
-import type { ReactNode } from 'react';
-import { createPortal } from 'react-dom';
-import { AnimatePresence, motion } from 'motion/react';
-import { useI18n } from '../i18n';
-import { TELEGRAM_URL } from './Main';
+import { ChevronLeft, ChevronRight, Link2, Play, X } from 'lucide-react';
+import {useState,useEffect,useRef} from 'react';
+import {useReducedMotion} from 'motion/react';
+import {useI18n} from '../i18n';
+import {track} from '../events';
 
 // zoom: scales the thumbnail inside its frame, for covers that have bars around the picture
 type SliderVideo = { key: string; url: string; thumb: string; alt?: string; zoom?: number };
@@ -62,323 +60,108 @@ const TELEGRAM_STICKERS = [
   '11_fly',
 ];
 
-// Order matches t.works.categories (titles, taglines and service lists live in i18n.tsx)
-type Category = { videos: SliderVideo[]; isVertical: boolean; icon: ReactNode; stickers?: string[] };
 
-const CATEGORIES: Category[] = [
-  { videos: PRODUCTION_VIDEOS, isVertical: false, icon: <Clapperboard size={18} aria-hidden="true" /> },
-  { videos: DIGITAL_PR_VIDEOS, isVertical: true, icon: <Megaphone size={18} aria-hidden="true" /> },
-  { videos: MOTION_VIDEOS, isVertical: false, icon: <Sparkles size={18} aria-hidden="true" /> },
-  { videos: LOTTIE_VIDEOS, isVertical: true, icon: <Smile size={18} aria-hidden="true" />, stickers: TELEGRAM_STICKERS },
-];
-
-export default function Works() {
-  const { t } = useI18n();
-  const [open, setOpen] = useState<{ category: number; index: number } | null>(null);
-  const openCategory = open ? CATEGORIES[open.category] : null;
-
-  return (
-    <div className="min-h-full pb-24 md:pb-0">
-      <div className="w-full z-10 relative flex flex-col gap-4 xl:gap-5">
-        {CATEGORIES.map((category, categoryIndex) => {
-          const copy = t.works.categories[categoryIndex];
-          const videoTiles = category.videos.map((video, index) => (
-            <button
-              key={video.key}
-              type="button"
-              onClick={() => setOpen({ category: categoryIndex, index })}
-              aria-haspopup="dialog"
-              aria-label={t.works.play(copy.title, index + 1)}
-              className={`group/video relative block w-full overflow-hidden rounded-xl border border-white/10 bg-white/5 hover:border-white/30 transition-colors cursor-pointer ${
-                category.isVertical ? 'aspect-[9/16]' : 'aspect-video'
-              }`}
-            >
-              <img
-                src={video.thumb}
-                alt=""
-                className="w-full h-full object-cover"
-                style={video.zoom ? { transform: `scale(${video.zoom})` } : undefined}
-                loading="lazy"
-                draggable={false}
-              />
-              {/* Play button is always shown so the tile reads as a video at a glance; hover only darkens the cover */}
-              <div className="absolute inset-0 flex items-center justify-center bg-black/15 group-hover/video:bg-black/45 group-focus-visible/video:bg-black/45 transition-colors">
-                <div className="btn-primary w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center ring-4 ring-black/25">
-                  <Play size={18} className="ml-0.5" fill="currentColor" aria-hidden="true" />
-                </div>
-              </div>
-            </button>
-          ));
-          const count = category.videos.length + (category.stickers?.length ?? 0);
-          return (
-            <section key={copy.title} className="glass-card rounded-3xl p-5 md:p-7">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 mb-6">
-                <div className="lg:col-span-5">
-                  <div className="flex items-center gap-2.5 mb-3" style={{ color: 'var(--theme-color)' }}>
-                    {category.icon}
-                    <span className="text-xs font-bold uppercase tracking-[0.2em]">
-                      {String(categoryIndex + 1).padStart(2, '0')} ·{' '}
-                      {category.stickers ? t.works.animations(count) : t.works.videos(count)}
-                    </span>
-                  </div>
-                  <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-2">{copy.title}</h2>
-                  <p className="text-base md:text-lg leading-relaxed text-white/70">{copy.tagline}</p>
-                </div>
-
-                <div className="lg:col-span-7 rounded-2xl bg-black/20 border border-white/[0.06] p-4 md:p-5">
-                  <p className="text-[11px] font-semibold uppercase tracking-widest text-white/60 mb-3">{t.works.whatIDo}</p>
-                  <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2.5">
-                    {copy.services.map((service) => (
-                      <li key={service} className="flex items-start gap-2.5 text-sm md:text-[15px] leading-snug text-white/85">
-                        <Check size={16} className="shrink-0 mt-0.5" style={{ color: 'var(--theme-color)' }} aria-hidden="true" />
-                        {service}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              {category.stickers ? (
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                  <div className="lg:col-span-4">
-                    <p className="text-[11px] font-semibold uppercase tracking-widest text-white/60 mb-3">{t.works.appAnimations}</p>
-                    <div className="grid grid-cols-2 gap-3 max-w-sm lg:max-w-none">{videoTiles}</div>
-                  </div>
-                  <div className="lg:col-span-8">
-                    <p className="text-[11px] font-semibold uppercase tracking-widest text-white/60 mb-3">{t.works.telegramStickers}</p>
-                    <div className="grid grid-cols-3 sm:grid-cols-5 gap-3">
-                      {category.stickers.map((sticker) => (
-                        <StickerTile key={sticker} name={sticker} label={t.works.sticker(sticker.replace(/^\d+_/, ''))} />
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                <div className={`grid gap-3 ${category.isVertical ? 'grid-cols-4 lg:grid-cols-7' : 'grid-cols-2 md:grid-cols-3'}`}>
-                  {videoTiles}
-                </div>
-              )}
-            </section>
-          );
-        })}
-
-        <section className="glass-card rounded-3xl p-5 md:p-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-white mb-1">{t.works.ctaTitle}</h2>
-            <p className="text-base text-white/70">{t.works.ctaText}</p>
-          </div>
-          <a
-            href={TELEGRAM_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="btn-primary shrink-0 self-start md:self-auto inline-flex items-center gap-3 rounded-full pl-7 pr-2 py-2 text-base font-bold transition-[transform,background-color] hover:-translate-y-0.5"
-          >
-            {t.works.ctaButton}
-            <span className="w-10 h-10 rounded-full bg-black/15 flex items-center justify-center">
-              <Send size={18} aria-hidden="true" />
-            </span>
-          </a>
-        </section>
-      </div>
-
-      {/* Rendered into <body>: the animated page wrapper has a transform, which would break `fixed` positioning */}
-      {createPortal(
-        <AnimatePresence>
-          {open && openCategory && (
-            <VideoLightbox
-              title={t.works.categories[open.category].title}
-              videos={openCategory.videos}
-              index={open.index}
-              isVertical={openCategory.isVertical}
-              onClose={() => setOpen(null)}
-              onNavigate={(delta) =>
-                setOpen((current) =>
-                  current === null
-                    ? null
-                    : {
-                        category: current.category,
-                        index:
-                          (current.index + delta + CATEGORIES[current.category].videos.length) %
-                          CATEGORIES[current.category].videos.length,
-                      },
-                )
-              }
-            />
-          )}
-        </AnimatePresence>,
-        document.body,
-      )}
-    </div>
-  );
+const groups=[PRODUCTION_VIDEOS,DIGITAL_PR_VIDEOS,MOTION_VIDEOS,LOTTIE_VIDEOS];
+const names=['Production','Digital / PR','Motion / VFX','Lottie','Telegram'];
+const projects=groups.flatMap((group,category)=>group.map((video,index)=>({video,category,index})));
+const picks=[projects[3],projects[13],projects[0],projects[14]];
+const slug=(item:typeof projects[number])=>item===projects[3]?'status':ytId(item.video);
+const fromHash=()=>projects.find(p=>location.hash==='#/works/'+slug(p));
+function Sticker({name}:{name:string;key?:string}){
+  const ref=useRef<HTMLVideoElement>(null);
+  const reduced=useReducedMotion();
+  useEffect(()=>{
+    const el=ref.current!;
+    const observer=new IntersectionObserver(([entry])=>{
+      if(entry.isIntersecting&&!reduced) void el.play().catch(()=>{});
+      else el.pause();
+    });
+    observer.observe(el);
+    return ()=>observer.disconnect();
+  },[reduced]);
+  return <video ref={ref} src={import.meta.env.BASE_URL+'telegram_stickers/'+name+'.webm'} muted loop playsInline preload="metadata" controls={!!reduced} aria-label={name.split('_')[1]}/>
 }
 
-function StickerTile({ name, label }: { name: string; label: string; key?: string }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  // Same autoplay workaround as the main page video: React doesn't always render `muted`, so set it before playing
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    video.muted = true;
-    video.play().catch(() => {});
-  }, []);
-
-  return (
-    <div className="aspect-square rounded-xl bg-black/20 border border-white/[0.06] p-2 sm:p-3 flex items-center justify-center">
-      <video
-        ref={videoRef}
-        src={`/portfolio/telegram_stickers/${name}.webm`}
-        className="w-full h-full object-contain"
-        autoPlay
-        loop
-        muted
-        playsInline
-        disablePictureInPicture
-        aria-label={label}
-      />
-    </div>
-  );
-}
-
-function VideoLightbox({
-  title,
-  videos,
-  index,
-  isVertical,
-  onClose,
-  onNavigate,
-}: {
-  title: string;
-  videos: SliderVideo[];
-  index: number;
-  isVertical: boolean;
-  onClose: () => void;
-  onNavigate: (delta: number) => void;
-}) {
-  const { t } = useI18n();
-  const video = videos[index];
-  const dialogRef = useRef<HTMLDivElement>(null);
-  const handlers = useRef({ onClose, onNavigate });
-  handlers.current = { onClose, onNavigate };
-
-  useEffect(() => {
-    // Remember the trigger so focus goes back to it when the dialog closes
-    const previouslyFocused = document.activeElement as HTMLElement | null;
-    dialogRef.current?.focus({ preventScroll: true });
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        handlers.current.onClose();
-      } else if (event.key === 'ArrowLeft') {
-        handlers.current.onNavigate(-1);
-      } else if (event.key === 'ArrowRight') {
-        handlers.current.onNavigate(1);
-      } else if (event.key === 'Tab' && dialogRef.current) {
-        const focusable = dialogRef.current.querySelectorAll<HTMLElement>('button, a[href]');
-        if (focusable.length === 0) return;
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        const active = document.activeElement;
-        if (event.shiftKey && (active === first || active === dialogRef.current)) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && active === last) {
-          event.preventDefault();
-          first.focus();
-        }
-      }
+export default function Works(){
+  const {lang,t}=useI18n();
+  const ru=lang==='ru';
+  const [filter,setFilter]=useState(-1);
+  useEffect(()=>{
+    const select=(event:Event)=>{
+      setFilter((event as CustomEvent<number>).detail);
+      document.getElementById('works')?.scrollIntoView();
     };
-
-    document.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.removeEventListener('keydown', onKeyDown);
-      previouslyFocused?.focus({ preventScroll: true });
-    };
-  }, []);
-
-  const iconButton =
-    'w-10 h-10 rounded-full bg-white/10 border border-white/15 text-white flex items-center justify-center transition-colors hover:bg-white/20 cursor-pointer';
-
-  return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-8">
-      <motion.div
-        aria-hidden="true"
-        className="absolute inset-0 bg-black/85"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.15 }}
-        onMouseDown={onClose}
-      />
-
-      <motion.div
-        className={`relative w-full ${isVertical ? 'max-w-md' : 'max-w-4xl'}`}
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: 8 }}
-        transition={{ duration: 0.15 }}
-      >
-        <div
-          ref={dialogRef}
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${title} — ${index + 1}`}
-          tabIndex={-1}
-          className="outline-none"
-        >
-          <div className="flex items-center justify-between gap-4 mb-3">
-            <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--theme-color)' }}>
-              {title}
-            </p>
-            <button type="button" onClick={onClose} className={`${iconButton} shrink-0`} aria-label={t.works.close}>
-              <X size={20} aria-hidden="true" />
-            </button>
-          </div>
-
-          {/* Fixed aspect-ratio box sized by viewport height so the player never overflows the screen */}
-          <div
-            className={`mx-auto w-full rounded-xl overflow-hidden bg-black shadow-2xl ${
-              isVertical
-                ? 'aspect-[9/16] max-w-[min(100%,calc(68dvh*0.5625))]'
-                : 'aspect-video max-w-[min(100%,calc(68dvh*1.7778))]'
-            }`}
-          >
-            <iframe
-              key={video.key}
-              src={ytEmbedSrc(video)}
-              title={`${title} — ${index + 1}`}
-              className="w-full h-full border-0"
-              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-              allowFullScreen
-              referrerPolicy="strict-origin-when-cross-origin"
-            />
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-3 mt-4">
-            <div className="flex items-center gap-3">
-              <button type="button" onClick={() => onNavigate(-1)} className={iconButton} aria-label={t.works.prev}>
-                <ChevronLeft size={20} aria-hidden="true" />
-              </button>
-              <span className="text-sm text-white/70 tabular-nums" aria-live="polite">
-                {index + 1} / {videos.length}
-              </span>
-              <button type="button" onClick={() => onNavigate(1)} className={iconButton} aria-label={t.works.next}>
-                <ChevronRight size={20} aria-hidden="true" />
-              </button>
-            </div>
-            <a
-              href={video.url}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-primary inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold transition-transform hover:scale-105 active:scale-95"
-            >
-              {t.works.youtube}
-              <ExternalLink size={16} aria-hidden="true" />
-            </a>
-          </div>
+    window.addEventListener('work-filter',select);
+    return ()=>window.removeEventListener('work-filter',select);
+  },[]);
+  const [current,setCurrent]=useState(fromHash);
+  const [copied,setCopied]=useState(false);
+  const dialog=useRef<HTMLDialogElement>(null);
+  const items=filter===-1?picks:projects.filter(p=>filter===-2||p.category===filter);
+  useEffect(()=>{
+    const sync=()=>setCurrent(fromHash());
+    window.addEventListener('hashchange',sync);
+    return ()=>window.removeEventListener('hashchange',sync);
+  },[]);
+  useEffect(()=>{
+    setCopied(false);
+    if(current){dialog.current?.showModal();track('project',slug(current))}
+    else dialog.current?.close();
+  },[current]);
+  function open(p:typeof projects[number],replace=false){
+    const url='#/works/'+slug(p);
+    if(replace)history.replaceState(history.state,'',url);
+    else history.pushState({gallery:true},'',url);
+    setCurrent(p);
+  }
+  function close(){
+    if(history.state?.gallery) history.back();
+    else {history.replaceState(null,'','#works');setCurrent(undefined)}
+  }
+  const playlist=current&&items.includes(current)?items:projects;
+  const position=current?playlist.indexOf(current):0;
+  const step=(dir:number)=>open(playlist[(position+dir+playlist.length)%playlist.length],true);
+  const stats=[
+    ['6+',ru?'лет опыта':'years of experience'],
+    ['7+',ru?'рекламных роликов для ТВ':'TV commercials'],
+    ['500+',ru?'ресайзов разной сложности':'creative adaptations'],
+    ['10+',ru?'программ в работе':'software tools in use'],
+    ['3+',ru?'полноценных 3D-сцен для BTL':'complete 3D scenes for BTL']
+  ];
+  const filters=[ru?'Избранное':'Featured',ru?'Все':'All',...names];
+  return <>
+    <div className="stats">{stats.map(([value,label])=><div key={value}><strong>{value}</strong>{label}</div>)}</div>
+    <section className="blockSection" id="works">
+      <div className="kicker">01 / {ru?'Портфолио':'Portfolio'}</div>
+      <h2>{ru?'Работы':'Work'}</h2>
+      <div className="filters">{filters.map((label,i)=>{
+        const value=i===0?-1:i===1?-2:i-2;
+        return <button key={value} aria-pressed={value===filter} onClick={()=>{setFilter(value);track('filter',label)}}>{label}</button>
+      })}</div>
+      <div className="gallery">{items.map(p=><a key={p.video.key} aria-label={t.works.play(names[p.category],p.index+1)} href={'#/works/'+slug(p)} onClick={e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();open(p)}}}>
+        <div className={'cover '+(p.category%2?'vertical':'')}>
+          <img src={p.video.thumb} loading="lazy" alt="" style={{scale:p.video.zoom}}/>
+          <span><Play size={17} fill="currentColor"/></span>
         </div>
-      </motion.div>
-    </div>
-  );
+        <div className="caption"><h3>{names[p.category]}</h3></div>
+      </a>)}</div>
+      {(filter===4||filter===-2)&&<><h3 className="my-5">{t.works.telegramStickers}</h3><div className="stickers">{TELEGRAM_STICKERS.map(name=><Sticker name={name} key={name}/>)}</div></>}
+      {filter===-1&&<button className="pill mx-auto mt-8" onClick={()=>{setFilter(-2);track('all');document.querySelector('.filters')?.scrollIntoView()}}>{ru?'Все работы':'All work'} · {t.works.videos(projects.length)}</button>}
+    </section>
+    <dialog ref={dialog} onCancel={e=>{e.preventDefault();close()}} onClick={e=>{if(e.target===dialog.current)close()}} onKeyDown={e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}}>
+      {current&&<div className="case">
+        <div className="caption"><h3>{names[current.category]}</h3><button aria-label={t.works.close} onClick={close}><X/></button></div>
+        <iframe key={current.video.key} title={names[current.category]} src={ytEmbedSrc(current.video)} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen/>
+        <div className="controls">
+          <button aria-label={t.works.prev} onClick={()=>step(-1)}><ChevronLeft/></button>
+          {position+1} / {playlist.length}
+          <button aria-label={t.works.next} onClick={()=>step(1)}><ChevronRight/></button>
+          <a className="ml-auto" target="_blank" rel="noreferrer" href={current.video.url}>YouTube ↗</a>
+          <button onClick={async()=>{try{await navigator.clipboard.writeText(location.href);setCopied(true)}catch{window.prompt('URL',location.href)}}}><Link2 size={16}/>{copied?(ru?'Готово':'Copied'):(ru?'Ссылка':'Copy link')}</button>
+        </div>
+        <h4>{ru?'Мой опыт в этом направлении':'My experience in this field'}</h4>
+        <p>{t.works.categories[current.category].services.slice(0,current.category===3?1:3).join(' · ')}</p>
+      </div>}
+    </dialog>
+  </>
 }

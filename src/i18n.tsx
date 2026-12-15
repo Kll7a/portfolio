@@ -5,7 +5,7 @@ export type Lang = 'en' | 'ru';
 
 const en = {
   meta: {
-    title: 'I.Kirill — Portfolio',
+    title: 'Kirill Ivannikov — Art Director',
   },
   nav: {
     label: 'Main navigation',
@@ -16,8 +16,7 @@ const en = {
   },
   main: {
     eyebrow: 'Portfolio',
-    role: 'Digital marketing designer',
-    pitch: 'From idea to the final product: concept, the full resize cycle, 360° campaigns, UI/UX, HTML / JSON animations.',
+    pitch: 'I set the visual direction for campaigns and lead projects from brief to launch. I coordinate the team and create graphics, animation and 3D scenes myself.',
     contactMe: 'Contact me',
     viewWorks: 'View works',
     location: 'Uzbekistan, Tashkent',
@@ -115,7 +114,7 @@ const ruPlural = (n: number, one: string, few: string, many: string) =>
 
 const ru: Dict = {
   meta: {
-    title: 'I.Kirill — портфолио',
+    title: 'Кирилл Иванников — Арт-директор',
   },
   nav: {
     label: 'Основная навигация',
@@ -126,8 +125,7 @@ const ru: Dict = {
   },
   main: {
     eyebrow: 'Портфолио',
-    role: 'Digital marketing designer',
-    pitch: 'От идеи до финального продукта: концепция, полный цикл ресайзов, 360‑кампании, UI/UX, HTML / JSON анимации.',
+    pitch: 'Определяю визуальный стиль рекламных кампаний и веду проекты от брифа до запуска. Координирую работу команды и сам создаю графику, анимацию и 3D-сцены.',
     contactMe: 'Связаться',
     viewWorks: 'Смотреть работы',
     location: 'Узбекистан, Ташкент',
