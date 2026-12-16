@@ -5,7 +5,7 @@ export type Lang = 'en' | 'ru';
 
 const en = {
   meta: {
-    title: 'Kirill Ivannikov — Art Director',
+    title: 'Kirill Ivannikov - Art Director',
   },
   nav: {
     label: 'Main navigation',
@@ -16,7 +16,7 @@ const en = {
   },
   main: {
     eyebrow: 'Portfolio',
-    pitch: 'I set the visual direction for campaigns and lead projects from brief to launch. I coordinate the team and create graphics, animation and 3D scenes myself.',
+    pitch: 'I find the story behind a product and lead the team from idea to launch. I also create graphics, animation and 3D scenes.',
     contactMe: 'Contact me',
     viewWorks: 'View works',
     location: 'Uzbekistan, Tashkent',
@@ -52,7 +52,7 @@ const en = {
         services: [
           'Concept and creative idea development',
           'Casting, wardrobe and music / sound approvals',
-          'Packshot and logo animation for the closing shots — done by me',
+          'Packshot and logo animation for the closing shots - done by me',
           'On-set involvement during the shoot',
           'Production budgeting and estimates',
         ],
@@ -64,7 +64,7 @@ const en = {
           '2D and 3D animation',
           '3D modeling to brief',
           'Resizing for every placement per the digital brief and budget',
-          'Awareness campaigns — reach and recognition, not hard selling',
+          'Awareness campaigns - reach and recognition, not hard selling',
         ],
       },
       {
@@ -84,7 +84,7 @@ const en = {
         services: [
           'Lottie (JSON) animations for apps and interfaces',
           'Animated Telegram stickers and custom emoji',
-          'Your brand in every chat — recognition through everyday use',
+          'Your brand in every chat - recognition through everyday use',
           'Small files that play smoothly on any device',
         ],
       },
@@ -97,7 +97,7 @@ const en = {
     animations: (n: number) => `${n} animations`,
     play: (category: string, n: number) => `Play ${category} video ${n}`,
     ctaTitle: 'Questions or proposals?',
-    ctaText: 'Message me on Telegram — I’ll do my best to reply quickly.',
+    ctaText: 'Message me on Telegram - I’ll do my best to reply quickly.',
     ctaButton: 'Contact me',
     close: 'Close video',
     prev: 'Previous video',
@@ -114,7 +114,7 @@ const ruPlural = (n: number, one: string, few: string, many: string) =>
 
 const ru: Dict = {
   meta: {
-    title: 'Кирилл Иванников — Арт-директор',
+    title: 'Кирилл Иванников - Арт-директор',
   },
   nav: {
     label: 'Основная навигация',
@@ -125,7 +125,7 @@ const ru: Dict = {
   },
   main: {
     eyebrow: 'Портфолио',
-    pitch: 'Определяю визуальный стиль рекламных кампаний и веду проекты от брифа до запуска. Координирую работу команды и сам создаю графику, анимацию и 3D-сцены.',
+    pitch: 'Придумываю, как рассказать о продукте, и веду команду от идеи до запуска рекламы. Сам делаю графику, анимацию и 3D-сцены.',
     contactMe: 'Связаться',
     viewWorks: 'Смотреть работы',
     location: 'Узбекистан, Ташкент',
@@ -161,7 +161,7 @@ const ru: Dict = {
         services: [
           'Разработка концепции и креативной идеи',
           'Согласование актёров, костюмов и звуковой темы',
-          'Анимация пэкшота и логошота в финале роликов — делал сам',
+          'Анимация пэкшота и логошота в финале роликов - делал сам',
           'Участие в съёмочном процессе',
           'Составление сметы',
         ],
@@ -173,7 +173,7 @@ const ru: Dict = {
           'Анимация 2D и 3D',
           '3D-моделирование по брифу',
           'Ресайзы под все площадки согласно диджитал-брифу и бюджету',
-          'Имиджевое продвижение — охват и узнаваемость без прямых продаж',
+          'Имиджевое продвижение - охват и узнаваемость без прямых продаж',
         ],
       },
       {
@@ -189,11 +189,11 @@ const ru: Dict = {
       },
       {
         title: 'Lottie / Telegram',
-        tagline: 'Лёгкие анимации для приложений и Telegram — для узнаваемости бренда и удобства пользователей.',
+        tagline: 'Лёгкие анимации для приложений и Telegram - для узнаваемости бренда и удобства пользователей.',
         services: [
           'Lottie (JSON) анимации для приложений и интерфейсов',
           'Анимированные стикеры и эмодзи для Telegram',
-          'Бренд в каждом чате — узнаваемость через ежедневное использование',
+          'Бренд в каждом чате - узнаваемость через ежедневное использование',
           'Лёгкие файлы с плавным воспроизведением на любом устройстве',
         ],
       },
@@ -206,7 +206,7 @@ const ru: Dict = {
     animations: (n: number) => `${n} ${ruPlural(n, 'анимация', 'анимации', 'анимаций')}`,
     play: (category: string, n: number) => `Смотреть ${category}, ролик ${n}`,
     ctaTitle: 'Есть вопросы или предложения?',
-    ctaText: 'Пишите мне в Telegram — постараюсь оперативно ответить.',
+    ctaText: 'Пишите мне в Telegram - постараюсь оперативно ответить.',
     ctaButton: 'Связаться',
     close: 'Закрыть видео',
     prev: 'Предыдущее видео',

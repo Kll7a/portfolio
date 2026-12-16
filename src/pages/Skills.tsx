@@ -79,22 +79,22 @@ export default function Skills() {
   ];
   const labels=ru?['Основные инструменты','Дополнительно','Разработка и ИИ']:['Core tools','Additional tools','Development & AI'];
   const experience=ru?[
-    ['Аудитория и позиционирование','Начинаю с того, кого бренд хочет привлечь и почему эти люди выберут его. Определяю, что зритель должен заметить, запомнить и сделать после контакта с рекламой.'],
-    ['Креативная концепция','Перевожу задачу маркетинга в идею кампании. Продумываю сюжет, визуальный стиль и тон общения, чтобы бренд узнавали и в коротком видео, и на площадке мероприятия.'],
-    ['Продакшен','Собираю смету, участвую в подборе актёров, согласовании музыки и съёмках. Сам создаю анимацию, визуализирую продукты и проектирую 3D-сцены для BTL.'],
-    ['Подготовка и запуск','Адаптирую кампанию под медиаплан. Для ТВ выстраиваю историю, для мобильной ленты выношу главное в первые секунды. Проверяю, как читаются предложение и бренд в каждом формате.']
+    ['Идея','Выясняю, для кого мы делаем рекламу и чем продукт полезен этим людям. Затем придумываю сюжет и выбираю, что показать в первую очередь.'],
+    ['Команда и съёмки','Составляю смету, ставлю задачи команде и участвую в съёмках. Вместе с командой подбираю актёров, костюмы и музыку.'],
+    ['Графика и 3D','Анимирую логотипы, показываю продукт в 3D и создаю сцены для мероприятий. Адаптирую ролики для ТВ и соцсетей, чтобы главное было видно даже на экране телефона.'],
+    ['«Дверь Нормана»','Если дверь нужно толкнуть, а за ручку хочется потянуть, значит, дизайн сбивает с толку. В рекламе я следую тому же принципу. Если смысл неясен с первого взгляда, я переделываю макет.']
   ]:[
-    ['Audience & positioning','I start with the people the brand wants to reach and why they would choose it. I define what they should notice, remember and do after seeing the campaign.'],
-    ['Creative concept','I turn the marketing brief into a story, visual direction and tone of voice that make the brand recognisable across short videos and live events.'],
-    ['Production','I prepare budgets, help coordinate casting and music, and work on set. I also animate graphics, visualise products and build 3D scenes for brand activations.'],
-    ['Campaign launch','I adapt the concept to the media plan. TV spots have room for a story, while mobile ads need a hook in the first seconds. I check that the brand and offer come through in every format.']
+    ['The idea','I find out who the ad is for and how the product helps them. Then I build the story and decide what the viewer should see first.'],
+    ['Team and shoot','I plan the budget, assign tasks and work on set. Together with the team, I choose the cast, wardrobe and music.'],
+    ['Graphics and 3D','I animate logos, model products and build 3D scenes for events. I adapt videos for TV and social media so the message stays clear even on a phone.'],
+    ['The Norman door','If a handle invites you to pull when you need to push, the door is poorly designed. I apply the same test to my work. If the message isn’t clear at a glance, I rework the design.']
   ];
   return (<div>
-    <p className="bio">{ru?'Я Кирилл Иванников. Более шести лет работаю в рекламе и дизайне. Моя задача как арт-директора — найти идею, которая привлечёт внимание аудитории, и сохранить узнаваемость бренда в каждом формате, от ТВ-ролика до стенда на мероприятии.':'I’m Kirill Ivannikov. I’ve worked in advertising and design for over six years. As an art director, I look for an idea that captures the audience’s attention and keeps the brand recognisable across formats, from TV spots to event stands.'}</p>
+    <p className="bio">{ru?'Я Кирилл Иванников. Больше шести лет работаю в рекламе и дизайне. Мне важно, чтобы человек сразу понял, что ему предлагают, зачем ему это и какой бренд он видит.':'I’m Kirill Ivannikov. I’ve worked in advertising and design for over six years. I want people to see what’s on offer, why it matters to them and which brand is behind it.'}</p>
     <div className="experience">{experience.map(([title,body])=><article key={title}><h3>{title}</h3><p>{body}</p></article>)}</div>
     {tools.map((row,i)=><div className="toolrow" key={i}><b>{labels[i]}</b><div>{row.map(skill=><span key={skill.id}><img loading="lazy" alt="" src={import.meta.env.BASE_URL+'icons/'+skill.file}/>{skill.id in related?<a href="#works" title={t.main.viewWorks} onClick={()=>window.dispatchEvent(new CustomEvent('work-filter',{detail:related[skill.id]}))}>{skill.name} ↗</a>:skill.name}</span>)}</div></div>)}
     <details><summary>{t.skills.education} · {t.skills.certificates}</summary>
-      <p>{t.skills.mkkt} — {t.skills.mkktDetail}<br/>{t.skills.puchon} — {t.skills.puchonDetail} ({t.skills.puchonNote})</p>
+      <p>{t.skills.mkkt} - {t.skills.mkktDetail}<br/>{t.skills.puchon} - {t.skills.puchonDetail} ({t.skills.puchonNote})</p>
       <div className="certs">{certificates.map((cert,i)=><button key={cert.id} onClick={()=>setOpenCertificate(i)}><img loading="lazy" src={certificateSrc(cert)} alt=""/><b>{cert.issuer}</b>{cert.title}</button>)}</div>
     </details>
       {createPortal(
@@ -197,7 +197,7 @@ function CertificateLightbox({
           ref={dialogRef}
           role="dialog"
           aria-modal="true"
-          aria-label={`${cert.issuer} — ${cert.title}`}
+          aria-label={`${cert.issuer} - ${cert.title}`}
           tabIndex={-1}
           className="outline-none"
         >
@@ -217,7 +217,7 @@ function CertificateLightbox({
           <div className="mx-auto w-full max-w-[min(100%,calc(68dvh*1.291))] aspect-[1198/928] rounded-xl overflow-hidden bg-white shadow-2xl">
             <img
               src={certificateSrc(cert)}
-              alt={`Certificate: ${cert.issuer} — ${cert.title}`}
+              alt={`Certificate: ${cert.issuer} - ${cert.title}`}
               className="w-full h-full object-cover"
               draggable={false}
             />

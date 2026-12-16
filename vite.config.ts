@@ -7,7 +7,7 @@ export default defineConfig(({mode}) => {
   const env = loadEnv(mode, '.', '');
   
   return {
-    // Если запускаем на локалхосте (dev), корень '/', если собираем для GitHub (build) — '/portfolio/'
+    // Если запускаем на локалхосте (dev), корень '/', если собираем для GitHub (build) - '/portfolio/'
     base: mode === 'production' ? '/portfolio/' : '/',
     plugins: [react(), tailwindcss()],
     define: {
@@ -20,7 +20,7 @@ export default defineConfig(({mode}) => {
     },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modify—file watching is disabled to prevent flickering during agent edits.
+      // Do not modify - file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
     },
   };
